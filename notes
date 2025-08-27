@@ -1,0 +1,37 @@
+#1 run the db files
+#2 install the material icon theme in visual studio marketplace PKief.material-icon-theme
+#3 install the vscode-proto3 linter for proto idl.
+
+
+Firts comes the .proto files and then come the .ts interfaces and service stubs
+
+
+you can then generate .ts files like this:
+
+protoc --plugin=protoc-gen-ts_proto=./node_modules/.bin/protoc-gen-ts_proto \
+  --ts_proto_out=src/generated \
+  --ts_proto_opt=nestJs=true \
+  global-proto/proto/task.proto
+
+should this files be outputed inside each project? If we follow hexagonal architecture this should be the case...
+
+You can use decorators to define gRPC services and DTOs, but you still need to write the .proto files.
+
+import { GrpcMethod } from '@nestjs/microservices';
+
+export class TaskService {
+  @GrpcMethod('TaskService', 'GetTask')
+  getTask(data: GetTaskRequest): Task {
+  }
+}
+
+you can check this
+
+https://codigoencasa.com/nestjs-microservicios-con-grpc-api-gateway-y-autenticacion-parte-1-2/
+
+
+install this in ubuntu wsl
+
+sudo apt update && sudo apt install protobuf-compiler
+
+npm run proto:all
